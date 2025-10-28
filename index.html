@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión de Biblioteca</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Gestión de Biblioteca</h1>
+            <p class="subtitle">Gestiona préstamos, devoluciones y socios</p>
+        </header>
+
+        <nav class="main-nav">
+            <button class="nav-btn active" data-section="prestamos">
+                <span></span>
+                Solicitar Préstamo
+            </button>
+            <button class="nav-btn" data-section="devoluciones">
+                <span></span>
+                Devolver Libro
+            </button>
+            <button class="nav-btn" data-section="socios">
+                <span></span>
+                Registrar Socio
+            </button>
+            <button class="nav-btn" data-section="catalogo">
+                <span></span>
+                Catálogo
+            </button>
+        </nav>
+
+        <!-- Sección: Solicitar Préstamo -->
+        <section id="prestamos" class="section active">
+            <h2>Solicitar Préstamo</h2>
+            
+            <div class="card">
+                <h3>Buscar Libro</h3>
+                <div class="form-group">
+                    <label for="buscar-libro">Título o ISBN del libro:</label>
+                    <input type="text" id="buscar-libro" placeholder="Ingrese título o ISBN">
+                    <button onclick="buscarLibro()" class="btn btn-primary">Buscar</button>
+                </div>
+                
+                <div id="resultado-busqueda" class="resultado-busqueda"></div>
+            </div>
+
+            <div class="card" id="form-prestamo" style="display: none;">
+                <h3>Registrar Préstamo</h3>
+                <form id="prestamo-form">
+                    <div class="form-group">
+                        <label for="socio-prestamo">Número de Socio:</label>
+                        <input type="text" id="socio-prestamo" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="libro-seleccionado">Libro Seleccionado:</label>
+                        <input type="text" id="libro-seleccionado" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fecha-prestamo">Fecha de Préstamo:</label>
+                        <input type="date" id="fecha-prestamo" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fecha-devolucion">Fecha de Devolución Estimada:</label>
+                        <input type="date" id="fecha-devolucion" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success">Registrar Préstamo</button>
+                    <button type="button" onclick="cancelarPrestamo()" class="btn btn-secondary">Cancelar</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Préstamos Activos</h3>
+                <div id="lista-prestamos" class="lista-items"></div>
+            </div>
+        </section>
+
+        <!-- Sección: Devolver Libro -->
+        <section id="devoluciones" class="section">
+            <h2>Devolver Libro</h2>
+            
+            <div class="card">
+                <h3>Entregar Libro</h3>
+                <div class="form-group">
+                    <label for="buscar-prestamo">Número de Socio o ISBN del Libro:</label>
+                    <input type="text" id="buscar-prestamo" placeholder="Ingrese número de socio o ISBN">
+                    <button onclick="buscarPrestamo()" class="btn btn-primary">Buscar Préstamo</button>
+                </div>
+                
+                <div id="resultado-prestamo" class="resultado-busqueda"></div>
+            </div>
+
+            <div class="card" id="form-devolucion" style="display: none;">
+                <h3>Registrar Devolución</h3>
+                <form id="devolucion-form">
+                    <div class="info-box">
+                        <p><strong>Socio:</strong> <span id="info-socio"></span></p>
+                        <p><strong>Libro:</strong> <span id="info-libro"></span></p>
+                        <p><strong>Fecha de Préstamo:</strong> <span id="info-fecha-prestamo"></span></p>
+                        <p><strong>Fecha de Devolución Estimada:</strong> <span id="info-fecha-devolucion"></span></p>
+                        <p><strong>Estado:</strong> <span id="info-estado"></span></p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fecha-devolucion-real">Fecha de Devolución Real:</label>
+                        <input type="date" id="fecha-devolucion-real" required>
+                    </div>
+                    
+                    <div id="multa-info" class="alert alert-warning" style="display: none;">
+                        <strong>Multa por Retraso:</strong>
+                        <p id="multa-texto"></p>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success">Registrar Devolución</button>
+                    <button type="button" onclick="cancelarDevolucion()" class="btn btn-secondary">Cancelar</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Historial de Devoluciones</h3>
+                <div id="lista-devoluciones" class="lista-items"></div>
+            </div>
+        </section>
+
+        <!-- Sección: Registrar Socio -->
+        <section id="socios" class="section">
+            <h2>Registrar Socio</h2>
+            
+            <div class="card">
+                <h3>Solicitar Inscripción</h3>
+                <form id="socio-form">
+                    <div class="form-group">
+                        <label for="nombre-socio">Nombre Completo:</label>
+                        <input type="text" id="nombre-socio" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dni-socio">DNI/Documento:</label>
+                        <input type="text" id="dni-socio" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email-socio">Email:</label>
+                        <input type="email" id="email-socio" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="telefono-socio">Teléfono:</label>
+                        <input type="tel" id="telefono-socio" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="direccion-socio">Dirección:</label>
+                        <textarea id="direccion-socio" rows="3" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success">Registrar Socio</button>
+                    <button type="reset" class="btn btn-secondary">Limpiar</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Socios Registrados</h3>
+                <div class="form-group">
+                    <input type="text" id="buscar-socio" placeholder="Buscar por nombre o número de socio">
+                </div>
+                <div id="lista-socios" class="lista-items"></div>
+            </div>
+        </section>
+
+        <!-- Sección: Catálogo -->
+        <section id="catalogo" class="section">
+            <h2>Catálogo de Libros</h2>
+            
+            <div class="card">
+                <h3>Agregar Nuevo Libro</h3>
+                <form id="libro-form">
+                    <div class="form-group">
+                        <label for="isbn-libro">ISBN:</label>
+                        <input type="text" id="isbn-libro" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="titulo-libro">Título:</label>
+                        <input type="text" id="titulo-libro" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="autor-libro">Autor:</label>
+                        <input type="text" id="autor-libro" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="categoria-libro">Categoría:</label>
+                        <select id="categoria-libro" required>
+                            <option value="">Seleccione una categoría</option>
+                            <option value="Ficción">Ficción</option>
+                            <option value="No Ficción">No Ficción</option>
+                            <option value="Ciencia">Ciencia</option>
+                            <option value="Historia">Historia</option>
+                            <option value="Biografía">Biografía</option>
+                            <option value="Infantil">Infantil</option>
+                            <option value="Técnico">Técnico</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success">Agregar Libro</button>
+                    <button type="reset" class="btn btn-secondary">Limpiar</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Libros en Catálogo</h3>
+                <div class="form-group">
+                    <input type="text" id="filtrar-catalogo" placeholder="Filtrar por título, autor o ISBN">
+                </div>
+                <div id="lista-catalogo" class="lista-items"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modelos (Models) -->
+    <script src="js/models/Libro.js"></script>
+    <script src="js/models/Socio.js"></script>
+    <script src="js/models/Prestamo.js"></script>
+    <script src="js/models/Devolucion.js"></script>
+    
+    <!-- DAOs (Data Access Objects) -->
+    <script src="js/dao/LibroDAO.js"></script>
+    <script src="js/dao/SocioDAO.js"></script>
+    <script src="js/dao/PrestamoDAO.js"></script>
+    <script src="js/dao/DevolucionDAO.js"></script>
+    
+    <!-- Factories (Creational Pattern) -->
+    <script src="js/factories/EntityFactory.js"></script>
+    
+    <!-- Observers (Behavioral Pattern) -->
+    <script src="js/observers/NotificationObserver.js"></script>
+    
+    <!-- Controllers (MVC) -->
+    <script src="js/controllers/LibroController.js"></script>
+    <script src="js/controllers/SocioController.js"></script>
+    <script src="js/controllers/PrestamoController.js"></script>
+    <script src="js/controllers/DevolucionController.js"></script>
+    
+    <!-- Views (MVC) -->
+    <script src="js/views/ViewHelper.js"></script>
+    <script src="js/views/RenderViews.js"></script>
+    
+    <!-- Main Application -->
+    <script src="js/app.js"></script>
+</body>
+</html>

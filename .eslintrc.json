@@ -1,0 +1,49 @@
+{
+  "env": {
+    "browser": true,
+    "es2021": true
+  },
+  "extends": "eslint:recommended",
+  "parserOptions": {
+    "ecmaVersion": 12,
+    "sourceType": "module"
+  },
+  "rules": {
+    "indent": ["error", 2],
+    "linebreak-style": ["error", "unix"],
+    "quotes": ["error", "single"],
+    "semi": ["error", "always"],
+    "no-unused-vars": "warn",
+    "no-console": "off",
+    "max-len": ["warn", { "code": 100 }],
+    "camelcase": ["error", { "properties": "always" }],
+    "no-var": "error",
+    "prefer-const": "error",
+    "arrow-spacing": ["error", { "before": true, "after": true }],
+    "comma-dangle": ["error", "never"],
+    "no-multiple-empty-lines": ["error", { "max": 1 }],
+    "space-before-function-paren": ["error", "never"],
+    "keyword-spacing": ["error", { "before": true, "after": true }],
+    "object-curly-spacing": ["error", "always"],
+    "array-bracket-spacing": ["error", "never"]
+  },
+  "globals": {
+    "Libro": "readonly",
+    "Socio": "readonly",
+    "Prestamo": "readonly",
+    "Devolucion": "readonly",
+    "LibroDAO": "readonly",
+    "SocioDAO": "readonly",
+    "PrestamoDAO": "readonly",
+    "DevolucionDAO": "readonly",
+    "EntityFactory": "readonly",
+    "NotificationObserver": "readonly",
+    "notificationObserver": "readonly",
+    "EVENTOS": "readonly",
+    "LibroController": "readonly",
+    "SocioController": "readonly",
+    "PrestamoController": "readonly",
+    "DevolucionController": "readonly",
+    "ViewHelper": "readonly"
+  }
+}

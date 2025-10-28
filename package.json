@@ -1,0 +1,37 @@
+{
+  "name": "sistema-biblioteca",
+  "version": "2.0.0",
+  "description": "Sistema de Gestión de Biblioteca con patrones de diseño MVC, DAO, Factory y Observer",
+  "main": "js/app.js",
+  "scripts": {
+    "lint": "eslint js/**/*.js",
+    "lint:fix": "eslint js/**/*.js --fix",
+    "format": "prettier --write \"**/*.{js,html,css,md}\"",
+    "format:check": "prettier --check \"**/*.{js,html,css,md}\"",
+    "start": "start index.html"
+  },
+  "keywords": [
+    "biblioteca",
+    "mvc",
+    "dao",
+    "factory",
+    "observer",
+    "solid",
+    "javascript"
+  ],
+  "author": "Sistema de Biblioteca",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0"
+  },
+  "dependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/usuario/biblioteca"
+  },
+  "bugs": {
+    "url": "https://github.com/usuario/biblioteca/issues"
+  },
+  "homepage": "https://github.com/usuario/biblioteca#readme"
+}
